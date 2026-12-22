@@ -26,17 +26,18 @@ Extend the existing helper or schema before writing a new one.
 
 ## Checks
 
-Run all three after every change:
+Run all four after every change:
 
 ```sh
 npm run lint
 npm run typecheck
 npm run format:check
+npm test
 ```
 
 ## Pitfalls
 
-- **Databases:** `npm run db:reset` erases `dev.db`. `npm test` deletes `test.db` and recreates it with migrations; it leaves `dev.db` alone. Ask the user before running either.
+- **Databases:** `npm run db:reset` erases `dev.db`, so ask the user before running it. `npm test` is safe for `dev.db`: it deletes and recreates only `test.db`. Run one `npm test` at a time, because all runs share that file.
 - **Validated input:** read parsed query and params from `res.locals.query` and `res.locals.params`. `req.query` and `req.params` stay raw. Only `req.body` is replaced with the parsed value.
 - **Unknown fields:** body schemas are strict and return 400. `listMediaQuerySchema` is not strict, so an unsupported parameter such as `?type=book` is silently ignored and the full list comes back.
 - **Completion rule:** neither the Zod schemas nor the database enforce the link between status, rating and `completedAt`. Pass every status or rating write through `applyCompletionRule`. `prisma/seed.ts` has its own copy of the rule, so update both.

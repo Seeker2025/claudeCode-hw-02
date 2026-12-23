@@ -42,7 +42,7 @@ npm test
 
 - **Databases:** `npm run db:reset` erases `dev.db`, so ask the user before running it. `npm test` is safe for `dev.db`: it deletes and recreates only `test.db`. Run one `npm test` at a time, because all runs share that file.
 - **Validated input:** read parsed query and params from `res.locals.query` and `res.locals.params`. `req.query` and `req.params` stay raw. Only `req.body` is replaced with the parsed value.
-- **Unknown fields:** body schemas are strict and return 400. `listMediaQuerySchema` is not strict, so an unsupported parameter such as `?type=book` is silently ignored and the full list comes back.
+- **Unknown fields:** body schemas are strict and return 400. `listMediaQuerySchema` is not strict, so an unsupported parameter such as `?color=red` is silently ignored and the full list comes back.
 - **Completion rule:** neither the Zod schemas nor the database enforce the link between status, rating and `completedAt`. Pass every status or rating write through `applyCompletionRule`. `prisma/seed.ts` has its own copy of the rule, so update both.
 - **Ownership:** put `userId` in the `where` of every media query. Another user's item returns 404, the same as a missing one.
 - **TypeScript runs directly in Node, with no build:** write relative imports with the `.ts` extension, and use only erasable syntax (union types or `as const` objects in place of `enum`, explicit fields in place of parameter properties).

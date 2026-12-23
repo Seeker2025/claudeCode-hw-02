@@ -10,7 +10,7 @@ Each user is one person who keeps their own list. Users cannot see each other's 
 
 - Register, log in, log out and get the current user.
 - Add, view, edit and delete items in your own list.
-- Browse the list page by page, filter it by status and sort it by rating.
+- Browse the list page by page, filter it by type and status, and sort it by rating.
 
 The product owner confirmed that there are no other features or rules. Treat anything outside this document as out of scope until the owner asks for it.
 
@@ -22,6 +22,7 @@ The product owner confirmed that there are no other features or rules. Treat any
 - A user can access only their own items.
 - A rating is a whole number from 1 to 5.
 - Only completed items have a rating.
+- The list can be filtered by one type. Together with the status filter, it shows only the items that match both.
 - The list can be sorted by rating, highest first by default or lowest first. Items without a rating come last in both directions, and items with the same rating are ordered newest first.
 
 ### Current behavior, taken from the code

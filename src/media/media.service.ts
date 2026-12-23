@@ -35,9 +35,9 @@ type MediaPage = {
 
 export async function list(
   userId: number,
-  { status, sort, order = "desc", page, perPage }: ListMediaQuery,
+  { type, status, sort, order = "desc", page, perPage }: ListMediaQuery,
 ): Promise<MediaPage> {
-  const where = { userId, status };
+  const where = { userId, type, status };
   const newestFirst: Prisma.MediaItemOrderByWithRelationInput[] = [
     { createdAt: "desc" },
     { id: "desc" },

@@ -167,19 +167,28 @@ paths:
       description: |
         Returns one page of the user's items, newest first unless `sort` is sent. A page after the last one has no items.
 
+        With both `type` and `status`, the list has only the items that match both. `totalItems` and `totalPages` count only the items that match.
+
         With `sort=rating`:
 
         - The highest ratings come first. Send `order=asc` to start with the lowest.
         - Items without a rating come last in both directions.
         - Items with the same rating, and items without one, are ordered newest first.
-        - The order applies to the whole list with the requested `status`, before it is divided into pages.
+        - The order applies to the whole list with the requested `type` and `status`, before it is divided into pages.
+
+        An unsupported or empty `type`, or more than one `type`, returns `400`.
 
         An unsupported or empty `sort` or `order`, or `order` without `sort`, returns `400`.
 
-        Unknown query parameters are ignored. For example, `?type=book` returns the same list as without it.
+        Unknown query parameters are ignored. For example, `?color=red` returns the same list as without it.
       security:
         - sessionCookie: []
       parameters:
+        - name: type
+          in: query
+          description: Return only items of this type.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: status
           in: query
           description: Return only items with this status.

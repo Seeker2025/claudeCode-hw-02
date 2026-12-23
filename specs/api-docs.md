@@ -64,7 +64,7 @@ The feature is done when every statement below is true.
 - The description covers these current rules explicitly:
   - A completed item can have no rating.
   - When an item stops being completed, its rating and completion date are erased.
-  - Unknown query parameters, such as `?type=book`, are ignored.
+  - Unknown query parameters, such as `?color=red`, are ignored.
 
 ## Out of scope
 

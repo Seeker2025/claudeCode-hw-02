@@ -319,6 +319,114 @@ describe("GET /media sorted by rating", () => {
   });
 });
 
+describe("GET /media filtered by type", () => {
+  // Listed in the order they are added.
+  const items = [
+    { title: "Book 3", type: "book", status: "completed", rating: 3 },
+    { title: "Movie", type: "movie", status: "completed", rating: 4 },
+    { title: "Book 5", type: "book", status: "completed", rating: 5 },
+    { title: "Series", type: "series", status: "in_progress" },
+    { title: "Planned book", type: "book", status: "planned" },
+    { title: "Game", type: "game", status: "planned" },
+  ];
+
+  async function getPage(query: string) {
+    const res = await agent.get(`/media${query}`);
+    expect(res.status).toBe(200);
+    const body = res.body as {
+      items: { title: string }[];
+      totalItems: number;
+      totalPages: number;
+    };
+    return {
+      titles: body.items.map(({ title }) => title),
+      totalItems: body.totalItems,
+      totalPages: body.totalPages,
+    };
+  }
+
+  beforeEach(async () => {
+    for (const item of items) {
+      await agent.post("/media").send(item);
+    }
+  });
+
+  it.each([
+    ["book", ["Planned book", "Book 5", "Book 3"]],
+    ["movie", ["Movie"]],
+    ["series", ["Series"]],
+    ["game", ["Game"]],
+  ])("returns only the items of the %s type", async (type, titles) => {
+    expect(await getPage(`?type=${type}`)).toEqual({
+      titles,
+      totalItems: titles.length,
+      totalPages: 1,
+    });
+  });
+
+  it.each(["", "?color=red"])(
+    "returns the whole list without a type for '%s'",
+    async (query) => {
+      const { titles } = await getPage(query);
+
+      expect(titles).toEqual(items.map(({ title }) => title).reverse());
+    },
+  );
+
+  it("returns only the items that match both the type and the status", async () => {
+    const { titles, totalItems } = await getPage("?type=book&status=completed");
+
+    expect(titles).toEqual(["Book 5", "Book 3"]);
+    expect(totalItems).toBe(2);
+  });
+
+  it.each([
+    ["desc", ["Book 5", "Book 3", "Planned book"]],
+    ["asc", ["Book 3", "Book 5", "Planned book"]],
+  ])(
+    "sorts the filtered list and divides it into pages for %s",
+    async (order, expected) => {
+      const query = `?type=book&sort=rating&order=${order}&perPage=2`;
+
+      expect(await getPage(`${query}&page=1`)).toEqual({
+        titles: expected.slice(0, 2),
+        totalItems: 3,
+        totalPages: 2,
+      });
+      expect(await getPage(`${query}&page=2`)).toEqual({
+        titles: expected.slice(2),
+        totalItems: 3,
+        totalPages: 2,
+      });
+    },
+  );
+
+  it("returns an empty list when no item matches", async () => {
+    expect(await getPage("?type=movie&status=planned")).toEqual({
+      titles: [],
+      totalItems: 0,
+      totalPages: 0,
+    });
+  });
+
+  it.each([
+    ["?type=podcast", ["type"]],
+    ["?type=", ["type"]],
+    ["?type=Book", ["type"]],
+    ["?type=book&type=movie", ["type"]],
+    [
+      "?type=podcast&status=unknown&page=0&order=asc",
+      ["order", "page", "status", "type"],
+    ],
+  ])("rejects %s and names every wrong parameter", async (query, expected) => {
+    const res = await agent.get(`/media${query}`);
+
+    expect(res.status).toBe(400);
+    const body = res.body as { errors: object };
+    expect(Object.keys(body.errors).sort()).toEqual(expected);
+  });
+});
+
 describe("another user's items", () => {
   beforeEach(async () => {
     const otherAgent = request.agent(app);

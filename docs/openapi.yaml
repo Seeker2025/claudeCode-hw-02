@@ -165,7 +165,16 @@ paths:
       operationId: listMedia
       summary: List your items
       description: |
-        Returns one page of the user's items, newest first. A page after the last one has no items.
+        Returns one page of the user's items, newest first unless `sort` is sent. A page after the last one has no items.
+
+        With `sort=rating`:
+
+        - The highest ratings come first. Send `order=asc` to start with the lowest.
+        - Items without a rating come last in both directions.
+        - Items with the same rating, and items without one, are ordered newest first.
+        - The order applies to the whole list with the requested `status`, before it is divided into pages.
+
+        An unsupported or empty `sort` or `order`, or `order` without `sort`, returns `400`.
 
         Unknown query parameters are ignored. For example, `?type=book` returns the same list as without it.
       security:
@@ -176,6 +185,19 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: Sort the list by this field.
+          schema:
+            type: string
+            enum: [rating]
+        # No `default` here: Swagger UI would send it without `sort`, which returns 400.
+        - name: order
+          in: query
+          description: Sort direction, `desc` if not sent. Works only together with `sort`.
+          schema:
+            type: string
+            enum: [asc, desc]
         - name: page
           in: query
           description: Page number, starting from 1.

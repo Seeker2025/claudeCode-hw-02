@@ -10,7 +10,7 @@ Each user is one person who keeps their own list. Users cannot see each other's 
 
 - Register, log in, log out and get the current user.
 - Add, view, edit and delete items in your own list.
-- Browse the list page by page and filter it by status.
+- Browse the list page by page, filter it by status and sort it by rating.
 
 The product owner confirmed that there are no other features or rules. Treat anything outside this document as out of scope until the owner asks for it.
 
@@ -40,7 +40,8 @@ The owner has not confirmed these individually.
 - A title has 1 to 100 characters, not counting spaces at the start and end.
 - The same title can be added more than once.
 - Deletion is permanent.
-- The list shows the newest items first, 20 per page by default and 100 at most.
+- The list shows the newest items first unless sorting is requested, 20 per page by default and 100 at most.
+- The list can be sorted by rating, highest first by default or lowest first. Items without a rating come last in both directions, and items with the same rating are ordered newest first.
 
 **Accounts**
 

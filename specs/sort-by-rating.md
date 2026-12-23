@@ -25,7 +25,7 @@ The feature is done when every statement below is true.
 **Errors**
 
 - An unsupported `sort` or `order` value returns `400`, and the error names the wrong parameter. An empty value, such as `?sort=`, is unsupported too.
-- `order` without `sort` returns `400`, and the error says that `order` works only together with `sort`.
+- `order` without `sort` returns `400`, and the error says that `order` works only together with `sort`. The error is reported together with errors in other parameters, such as `status` or `page`. It is not reported when `sort` is sent with a wrong value: the error for `sort` is enough.
 
 **Description and tests**
 

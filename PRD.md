@@ -22,6 +22,7 @@ The product owner confirmed that there are no other features or rules. Treat any
 - A user can access only their own items.
 - A rating is a whole number from 1 to 5.
 - Only completed items have a rating.
+- The list can be sorted by rating, highest first by default or lowest first. Items without a rating come last in both directions, and items with the same rating are ordered newest first.
 
 ### Current behavior, taken from the code
 
@@ -41,7 +42,6 @@ The owner has not confirmed these individually.
 - The same title can be added more than once.
 - Deletion is permanent.
 - The list shows the newest items first unless sorting is requested, 20 per page by default and 100 at most.
-- The list can be sorted by rating, highest first by default or lowest first. Items without a rating come last in both directions, and items with the same rating are ordered newest first.
 
 **Accounts**
 

@@ -43,6 +43,10 @@ Stack: Node.js 24, Express 5, Prisma 7 with SQLite, Zod 4.
 
 The demo user has 44 media items.
 
+## API documentation
+
+After the server starts, open `http://localhost:3000/docs`. The page describes every endpoint and can send requests. To log in there as the demo user, run `POST /auth/login` with the example that is already filled in.
+
 ## Try it with curl
 
 The API uses a session cookie. Log in and save the cookie to `cookies.txt`:

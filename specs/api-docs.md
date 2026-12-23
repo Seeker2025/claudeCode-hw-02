@@ -37,8 +37,10 @@ The feature is done when every statement below is true.
   - `404`: the item does not exist or belongs to another user. The description says that the API does not tell these cases apart.
   - `409`: the email is already taken.
 - The introduction describes these errors once, for the whole API:
+  - `400`: the request body is not valid JSON.
   - `404`: unknown address (`Route not found`).
   - `413`: the request body is too large.
+  - `415`: the charset or the encoding of the request body is not supported.
   - `500`: internal server error.
 - The description states the API's current behavior as fact, including behavior that `PRD.md` lists as unconfirmed.
 
@@ -47,8 +49,9 @@ The feature is done when every statement below is true.
 - When an endpoint changes, the description changes together with the code.
 - `npm test` fails when:
   - an endpoint exists in the code but not in the description, or the reverse;
-  - a real response differs from the described one: another status code, an extra field or a missing field;
+  - an API response in any test differs from the description: an undescribed status code, an extra field or a missing field;
   - the description is not valid OpenAPI.
+- A status code that no test triggers is not detected.
 - Explanations and example values are reviewed by hand.
 
 ## Edge cases

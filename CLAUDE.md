@@ -7,6 +7,7 @@ REST API for personal media lists. No frontend. Setup and curl examples are in `
 - `PRD.md`: product scope, business rules and open questions. Read it before you add or change a feature, an endpoint, validation, or anything that touches status, rating or completion date.
 - `ROADMAP.md`: planned tasks in priority order. Read it when you choose the next task or start one from the list.
 - `specs/`: one file per feature: what it must do, edge cases, scope and open questions. Read the feature's spec before you plan, build, test or change that feature.
+- `docs/openapi.yaml`: OpenAPI description of the API, shown at `/docs`. Update it in the same change whenever you add, change or remove an endpoint, its validation or its responses.
 
 ## Reuse these
 

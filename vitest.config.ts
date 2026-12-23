@@ -7,6 +7,7 @@ export default defineConfig({
       DATABASE_URL: "file:./test.db",
     },
     globalSetup: ["./vitest.global-setup.ts"],
+    setupFiles: ["./vitest.setup.ts"],
     fileParallelism: false,
   },
 });

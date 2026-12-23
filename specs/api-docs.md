@@ -47,6 +47,7 @@ The feature is done when every statement below is true.
 **Staying in sync**
 
 - When an endpoint changes, the description changes together with the code.
+- `CLAUDE.md` lists `docs/openapi.yaml` and says to update it in the same change whenever an endpoint, its validation or its responses change.
 - `npm test` fails when:
   - an endpoint exists in the code but not in the description, or the reverse;
   - an API response in any test differs from the description: an undescribed status code, an extra field or a missing field;

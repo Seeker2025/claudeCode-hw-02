@@ -5,6 +5,7 @@ REST API for personal media lists. No frontend. Setup and curl examples are in `
 ## Docs
 
 - `PRD.md`: product scope, business rules and open questions. Read it before you add or change a feature, an endpoint, validation, or anything that touches status, rating or completion date.
+- `ROADMAP.md`: planned tasks in priority order. Read it when you choose the next task or start one from the list.
 
 ## Reuse these
 
